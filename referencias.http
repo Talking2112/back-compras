@@ -1,14 +1,13 @@
-### COMPRAS
+###COMPRAS
 
-GET http://localhost:3333/compras
+GET http://localhost:8000/compras
 
-### COMPRAS
-
-POST http://localhost:3333/compras
+###COMPRAS
+POST http://localhost:8000/compras
 Content-Type: application/json
 
 {
-    "name": "Queijo Grande",
     "price": "120",
-    "desc":"Queijão bom"
+    "name": "queijo de minas",
+    "description": "melhor queijo do brasil!"
 }

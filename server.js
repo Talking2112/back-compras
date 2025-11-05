@@ -1,29 +1,42 @@
-import Fastify from 'fastify'
+import Fastify from "fastify"
 import pkg from 'pg'
+import cors from '@fastify/cors'
 
 const {Pool} = pkg
 
-const pool = new Pool(
-    {
-        user:'local',
-        host: 'localhost',
-        database: 'compras',
-        password:'12345',
-        PORT: 5432
+const pool = new Pool (
+    {user: 'local',
+    host: 'localhost',
+    database: 'compras',
+    password: '12345',
+    PORT: 5432
     }
 )
 
-const sever = Fastify()
+const server = Fastify()
 
-    sever.get('/compras', (req, reply) => {
-        return 
-    })
+server.register(cors, {
+    origin: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE']
+})
 
-    sever.post('/compras', (req, reply) => {
-        const body = req.body
+server.get('/compras', async (req, reply)=>{
+    const result = await pool.query(`select * from purchase`)
+    return result.rows
+})
 
-        return {response: body}
-    })
-    sever.listen({
-        port: 3333
-    })
+server.post('/compras', async (req, reply)=>{
+    const body = req.body;
+
+    const result = await pool.query(
+        `insert into purchase (name, price, description)
+        values ($1, $2, $3)`,
+        [body.name, body.price, body.description]
+    )
+
+    return {response: "deu bom!"}
+})
+
+server.listen({
+    port: 8000
+})

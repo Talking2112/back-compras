@@ -1,0 +1,14 @@
+### COMPRAS
+
+GET http://localhost:3333/compras
+
+### COMPRAS
+
+POST http://localhost:3333/compras
+Content-Type: application/json
+
+{
+    "name": "Queijo Grande",
+    "price": "120",
+    "desc":"Queijão bom"
+}
